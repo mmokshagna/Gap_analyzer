@@ -1,0 +1,149 @@
+{
+  "version": "1.0",
+  "framework": "SOC 2 Trust Services Criteria",
+  "categories": ["CC6", "CC7", "CC8"],
+  "controls": [
+    {
+      "control_id": "CC6.1",
+      "title": "Logical Access Security",
+      "description": "The entity implements logical access security software, infrastructure, and architectures to protect information assets from unauthorized access and security events.",
+      "required_elements": [
+        "Documented access control policy covering all system components",
+        "Multi-factor authentication (MFA) enforced for privileged and remote access",
+        "Unique user IDs assigned; shared accounts prohibited or documented",
+        "Automatic session timeout configured for idle sessions",
+        "Access control lists (ACLs) or equivalent mechanisms in place",
+        "Periodic access certifications / recertification process defined"
+      ],
+      "risk_weight": 5
+    },
+    {
+      "control_id": "CC6.2",
+      "title": "User Provisioning and Deprovisioning",
+      "description": "The entity registers and authorizes new users before granting access, and promptly revokes access when it is no longer required.",
+      "required_elements": [
+        "Formal access request and approval workflow documented",
+        "Onboarding process includes access provisioning with manager approval",
+        "Offboarding SLA defined (e.g., access removed within 24 hours of termination)",
+        "Periodic user access reviews conducted (at least annually)",
+        "Privileged accounts subject to additional approval and justification",
+        "Contractor and vendor access governed by the same provisioning controls"
+      ],
+      "risk_weight": 4
+    },
+    {
+      "control_id": "CC6.3",
+      "title": "Role-Based Access Control",
+      "description": "Access to systems and data is granted based on defined roles using least privilege and segregation of duties principles.",
+      "required_elements": [
+        "Roles and responsibilities defined and mapped to system permissions",
+        "Least privilege principle documented and enforced",
+        "Segregation of duties applied to sensitive functions (e.g., develop vs. deploy)",
+        "Privileged access (admin/root) restricted and subject to approval",
+        "Role assignments reviewed when job function changes",
+        "No single person can both authorize and execute critical operations"
+      ],
+      "risk_weight": 4
+    },
+    {
+      "control_id": "CC6.6",
+      "title": "External Threat Protections",
+      "description": "The entity implements controls to protect systems from threats originating outside its boundaries, including unauthorized network access.",
+      "required_elements": [
+        "Firewalls or security groups in place between untrusted and trusted networks",
+        "Network segmentation separates production from non-production environments",
+        "VPN or equivalent secure channel required for remote administrative access",
+        "Intrusion detection or prevention systems (IDS/IPS) deployed",
+        "Open ports and services inventoried and restricted to business need",
+        "Third-party network connections reviewed and documented"
+      ],
+      "risk_weight": 4
+    },
+    {
+      "control_id": "CC6.7",
+      "title": "Data Encryption in Transit and at Rest",
+      "description": "The entity protects sensitive data from unauthorized disclosure during transmission and storage using encryption.",
+      "required_elements": [
+        "TLS 1.2 or higher enforced for all data transmitted over public networks",
+        "Encryption at rest applied to sensitive data stores and backups",
+        "Cryptographic key management policy documented (generation, rotation, retirement)",
+        "Weak or deprecated cipher suites (e.g., SSL, TLS 1.0) explicitly prohibited",
+        "Portable media and laptops encrypted using approved tools",
+        "Encryption standards and approved algorithms documented in policy"
+      ],
+      "risk_weight": 5
+    },
+    {
+      "control_id": "CC7.1",
+      "title": "Vulnerability Management",
+      "description": "The entity identifies, evaluates, and remediates vulnerabilities in systems and software through a formal vulnerability management program.",
+      "required_elements": [
+        "Vulnerability scanning performed on a defined schedule (e.g., weekly/monthly)",
+        "Penetration testing conducted at least annually",
+        "Remediation SLAs defined by severity (e.g., Critical: 15 days, High: 30 days)",
+        "Patch management process covers OS, third-party libraries, and dependencies",
+        "Vulnerability findings tracked to closure with risk owner assigned",
+        "New systems scanned before promotion to production"
+      ],
+      "risk_weight": 4
+    },
+    {
+      "control_id": "CC7.2",
+      "title": "Security Monitoring and Logging",
+      "description": "The entity monitors system components for anomalies and security events, with logs centrally collected and retained.",
+      "required_elements": [
+        "Centralized logging platform captures security-relevant events from all systems",
+        "Log retention period defined (minimum 90 days hot, 1 year archived)",
+        "Alerting rules configured for suspicious activity (e.g., failed logins, privilege escalation)",
+        "Security monitoring coverage includes network, endpoints, and cloud environments",
+        "Log integrity protected; logs are tamper-evident or immutable",
+        "Monitoring dashboards or reports reviewed on a defined cadence"
+      ],
+      "risk_weight": 3
+    },
+    {
+      "control_id": "CC7.3",
+      "title": "Security Event Evaluation",
+      "description": "The entity evaluates identified security events to determine potential impact and whether they constitute an incident requiring escalation.",
+      "required_elements": [
+        "Criteria for classifying events as incidents vs. false positives documented",
+        "Security events triaged by a designated team or on-call responder",
+        "Escalation paths defined for events of different severity levels",
+        "Threat intelligence sources used to contextualize alerts",
+        "Event evaluation findings documented and retained for audit evidence",
+        "Recurring false positives reviewed and alert rules tuned periodically"
+      ],
+      "risk_weight": 3
+    },
+    {
+      "control_id": "CC7.4",
+      "title": "Incident Response",
+      "description": "The entity maintains and executes a formal incident response plan to contain, remediate, and communicate security incidents.",
+      "required_elements": [
+        "Incident Response Plan (IRP) documented, approved, and accessible to responders",
+        "Incident severity classification matrix defined (Critical/High/Medium/Low)",
+        "Containment, eradication, and recovery procedures documented per incident type",
+        "Communication protocol includes internal stakeholders and, where required, customers or regulators",
+        "Post-incident reviews (post-mortems) conducted for significant incidents",
+        "IRP tested at least annually via tabletop exercise or simulation",
+        "Incident records retained with timeline, actions taken, and lessons learned"
+      ],
+      "risk_weight": 4
+    },
+    {
+      "control_id": "CC8.1",
+      "title": "Change Management",
+      "description": "The entity authorizes, tests, documents, and approves changes to infrastructure, software, and configurations before implementation in production.",
+      "required_elements": [
+        "Change request process documented with required fields (description, risk, rollback plan)",
+        "Changes reviewed and approved by an authorized person other than the requester",
+        "Testing (unit, integration, UAT) required before production deployment",
+        "Emergency change process defined with post-deployment review requirement",
+        "Source code changes require peer code review before merge",
+        "Deployment pipelines enforce separation between developer and production access",
+        "Change records retained and auditable for the full audit period"
+      ],
+      "risk_weight": 3
+    }
+  ]
+}
